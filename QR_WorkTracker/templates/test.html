@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}Form{% endblock %}
+
+{% block content %}
+<form method="post">
+    {% csrf_token %}
+    <label for="job">Zakázka</label>
+    <select name="job_id" id="job" class="form-control" required>
+        <option value="" disabled selected>Vyberte zakázku</option>
+        {% for job in jobs %}
+            <option value="{{ job.id }}">{{ job.name }}</option>
+        {% endfor %}
+    </select>
+
+    <label for="status">Akce</label>
+    <select name="status" id="status" class="form-control" required>
+        <option value="" disabled selected>Vyberte akci</option>
+        {% for value, label in statuses %}
+            <option value="{{ value }}">{{ label }}</option>
+        {% endfor %}
+    </select>
+    <br><br>
+
+    <button type="submit" class="btn btn-primary" value="Submit">Uložit</button>
+</form>
+{% endblock %}

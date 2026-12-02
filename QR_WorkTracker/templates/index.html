@@ -3,6 +3,41 @@
 {% block title %}Domů | QR WorkTracker{% endblock %}
 
 {% block content %}
+{% if user.is_authenticated %}
+<div class="mx-auto text-center" style="max-width: 420px;">
+  <button id="scan-start" type="button" class="btn btn-primary btn-lg w-100">Scan QR code</button>
+  <video id="scan-video" class="w-100 rounded mt-3 d-none" playsinline muted></video>
+  <p id="scan-message" class="text-danger mt-3"></p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/qr-scanner@1.4.2/qr-scanner.legacy.min.js"></script>
+<script>
+  const video = document.getElementById("scan-video");
+  const message = document.getElementById("scan-message");
+
+  document.getElementById("scan-start").addEventListener("click", async () => {
+    video.classList.remove("d-none");
+    const scanner = new QrScanner(video, (result) => {
+      const match = result.data.match(/\/S\/[A-Z0-9.]+\/?$/i);
+      if (match) {
+        scanner.stop();
+        window.location.assign(match[0]);
+      } else {
+        message.textContent = `This isn't a machine code.`;
+      }
+    }, { preferredCamera: "environment", highlightScanRegion: true });
+
+    try {
+      await scanner.start();
+    } catch (error) {
+      video.classList.add("d-none");
+      message.textContent = "Camera not available. Use your phone's camera app.";
+    }
+    
+  });
+</script>
+{% else %}
 <h2>Vítejte</h2>
-<p>Toto je začátek mé stránky.</p>
+<p>Přihlaste se, abyste mohli skenovat QR kódy strojů.</p>
+{% endif %}
 {% endblock %}
