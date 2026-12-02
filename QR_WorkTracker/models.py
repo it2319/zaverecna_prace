@@ -7,6 +7,8 @@ import secrets
 def generate_qr_token():
     return secrets.token_urlsafe(32)
 
+
+
 class machineStatus(models.TextChoices):
     ACTIVE = "active", "Active"
     MAINTENANCE = "maintenance", "Maintenance"
@@ -54,10 +56,10 @@ class Job(models.Model):
 class Time(models.Model):
   worker = models.ForeignKey(WorkerProfile, on_delete=models.PROTECT)
   machine = models.ForeignKey(Machine, on_delete=models.PROTECT)
-  job = models.ForeignKey(Job, on_delete=models.PROTECT)
+  job = models.ForeignKey(Job, on_delete=models.PROTECT,null=True, blank=True)
   status = models.CharField(
     max_length=20,
     choices=Status.choices,
-    default=Status.START
+    null=True, blank=True,
   )
   timestamp = models.DateTimeField(default=timezone.now)
