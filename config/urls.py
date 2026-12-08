@@ -18,7 +18,7 @@ from django.contrib import admin
 from django.urls import path
 from QR_WorkTracker.views import home
 from django.contrib.auth import views as auth_views
-from QR_WorkTracker.views import home, test_page, scan, qr_display, qr_image
+from QR_WorkTracker.views import home, test_page, scan, qr_display, qr_image,manage
 
 urlpatterns = [
     path("", home, name="home"),
@@ -29,4 +29,5 @@ urlpatterns = [
     path('S/<str:token>/', scan, name='scan'),
     path('qr/<str:code>/', qr_display, name='qr_display'),
     path('qr/<str:code>/image/', qr_image, name='qr_image'),
+    path('manage/', manage, name='manage'),
 ]

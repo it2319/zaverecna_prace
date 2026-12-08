@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block title %}Správa{% endblock %}
+
+{% block content %}
+<h1 style="text-align:center">Správa</h1>
+<table>
+<caption>Seznam strojů</caption>
+<thead>
+    <tr>
+        <th>Stroj</th>
+        <th>Jméno</th>
+        <th>Status</th>
+        <th>QR kód</th>
+    </tr>
+</thead>
+    <tbody>
+        {% for machine in machines %}
+        <tr>
+            <td style="width: 10%">{{ forloop.counter }}</td>
+            <td style="width: 30%">{{ machine.name }}</td>
+            <td style="width: 30%">{{ machine.status }}</td>
+            <td style="width: 30%"><a href="{% url 'qr_display' machine.code %}">Zobrazit QR kód</a></td>
+        {% endfor %}
+        </tr>
+    </tbody>
+</table>
+<table>
+<caption>Seznam zakázek</caption>
+    <thead>
+        <tr>
+            <th style="width: 10%">Zakázka</th>
+            <th style="width: 30%">Jméno</th>
+            <th style="width: 30%">Termín</th>
+            <th style="width: 30%">Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for job in jobs %}
+        <tr>
+            <td style="width: 10%">{{ forloop.counter }}</td>
+            <td style="width: 30%">{{ job.name }}</td>
+            <td style="width: 30%">{{ job.deadline }}</td>
+            <td style="width: 30%">{{  job.status }}</td>
+        {% endfor %}
+        </tr>
+    </tbody>
+
+</table>
+
+<table>
+<caption>Seznam uživatelů</caption>
+    <thead>
+        <tr>
+            <th style="width: 10%">Uživatel</th>
+            <th>Jméno</th>
+            <th>ID</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for worker in workers %}
+        <tr>
+            <td style="width: 10%">{{ forloop.counter }}</td>
+            <td style="width: 45%">{{ worker.full_name }}</td>
+            <td style="width: 45%">{{ worker.employee_id }}</td>
+        {% endfor %}
+        </tr>
+    </tbody>
+</table>
+{% endblock %}

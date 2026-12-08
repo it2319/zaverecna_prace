@@ -30,18 +30,32 @@ def test_page(request):
         elif record.status == Status.END:
             record.job.status = jobStatus.COMPLETED
             record.job.save(update_fields=["status"])
+        elif record.status == Status.BREAK:
+            record.job.status = jobStatus.AVAILABLE
+            record.job.save(update_fields=["status"])    
 
         record.save()
         request.session.pop("record.id", None)
         return redirect("home")
 
-    jobs = Job.objects.filter(status=jobStatus.AVAILABLE)
+    jobs = Job.objects.filter(status=jobStatus.AVAILABLE) | Job.objects.filter(status=jobStatus.ACTIVE)
 
 
     return render(request, "test.html", {
         "machine": record.machine,
         "jobs": jobs,
         "statuses": Status.choices
+    })
+@staff_member_required
+def manage(request):
+    machines = Machine.objects.all()
+    jobs = Job.objects.all()
+    workers = WorkerProfile.objects.all()
+
+    return render(request, "manage.html",{
+        "machines": machines,
+        "jobs": jobs,
+        "workers": workers
     })
 
 @staff_member_required
